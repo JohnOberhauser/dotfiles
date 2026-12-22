@@ -87,7 +87,7 @@ spotify-player \
 trash-cli \
 ttf-hannom \
 ttf-jetbrains-mono-nerd \
-udiskie \
+udisks2 \
 ufw \
 upower \
 uwsm \

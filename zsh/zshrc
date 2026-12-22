@@ -45,6 +45,14 @@ alias spt=spotify_player
 alias windows='sudo mount /dev/sdb3 /mnt/windows'
 alias pf=/home/john/Documents/scripts/enablePortForwarding.sh
 
+# Claude
+alias claude-work='CLAUDE_CONFIG_DIR="$HOME/.claude-work" command claude'
+alias claude-personal='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" command claude'
+claude() {
+  echo "Use claude-work or claude-personal" >&2
+  return 1
+}
+
 # firefox alias
 alias tryf='./mach try --preset android-fenix'
 alias tryff='./mach try --preset android-frontend'
