@@ -34,7 +34,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm app -- " .. home .. "/.config/hypr/scripts/launchers/firefoxHomePageServer.sh")
     hl.exec_cmd("uwsm app -- " .. home .. "/.config/hypr/scripts/launchers/opentabletdriver.sh")
     hl.exec_cmd("uwsm app -- okshell")
-    hl.exec_cmd("uwsm app -- udiskie -anT")
     hl.exec_cmd("uwsm app -- syncthing")
 end)
 

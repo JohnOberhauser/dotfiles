@@ -41,7 +41,6 @@ gtk4 \
 gtk4-layer-shell \
 gurk \
 gvfs \
-hypridle \
 hyprland \
 hyprpicker \
 imagemagick \
