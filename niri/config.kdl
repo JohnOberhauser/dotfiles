@@ -1,0 +1,186 @@
+// Minimal niri config for testing OkShell. Mirrors the critical parts of hypr/.
+// Validate with: niri validate -c ~/workspace/dotfiles/niri/config.kdl
+
+// ---- Autostart ----
+
+// Absolute path because niri-session doesn't source ~/.profile the way uwsm does
+spawn-at-startup "~/.cargo/bin/okshell"
+
+
+// ---- Environment ----
+
+environment {
+    GTK_USE_PORTAL "1"  // terminal file chooser
+    GDK_DEBUG "portals" // terminal file chooser
+    QT_STYLE_OVERRIDE "kvantum"
+}
+
+
+// ---- Monitors ----
+// Refresh rate is omitted so niri picks the highest one for the resolution
+
+// Home ultrawide
+output "LG Electronics LG ULTRAGEAR+ 303NTRL72662" {
+    mode "5120x1440"
+    scale 1
+    position x=0 y=0
+}
+
+// Drawing tablet
+output "UGD Artist 24 Pro 0x20200514" {
+    mode "1920x1080"
+    scale 1
+    position x=5120 y=360
+}
+
+// Laptop
+output "BOE 0x0BCA Unknown" {
+    mode "2256x1504"
+    scale 1.3333
+}
+
+
+// ---- Input ----
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+
+    touchpad {
+        tap
+        drag true
+        drag-lock
+        scroll-factor 0.2
+    }
+}
+
+// The top left hot corner would fight with the bar
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+
+// ---- Look ----
+
+prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+layout {
+    gaps 8
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-color "#eceff4"
+        inactive-color "#88c0d0"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+
+// ---- Keybinds ----
+// Mod+left drag moves and Mod+right drag resizes by default
+
+binds {
+    // General
+    Mod+Q repeat=false { close-window; }
+    Mod+M { quit skip-confirmation=true; }
+    Mod+F { toggle-window-floating; }
+    Mod+F11 { fullscreen-window; }
+    Mod+O repeat=false { toggle-overview; }
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Apps
+    Mod+Return { spawn "kitty" "--session" "fastfetch.session"; }
+    Mod+Alt+Return { spawn "kitty" "--session" "dashboard.session"; }
+    Mod+Alt+Y { spawn "yazi-kitty.sh"; }
+    Mod+Alt+B { spawn "kitty" "-e" "btop"; }
+    Mod+Alt+F { spawn "~/.local/share/firefox-nightly/firefox"; }
+    Mod+Alt+I { spawn "env" "VK_DRIVER_FILES=/dev/null" "zeditor"; }
+
+    // OkShell
+    Mod+Space { spawn "~/.cargo/bin/okshellctl" "menu" "app-launcher"; }
+    Print { spawn "~/.cargo/bin/okshellctl" "menu" "screenshot"; }
+    Mod+Print { spawn "~/.cargo/bin/okshellctl" "menu" "wallpaper"; }
+    Mod+B { spawn "~/.cargo/bin/okshellctl" "bar" "toggle-all" "-x"; }
+    // Plain Escape in hyprland, but niri binds always consume the key
+    Mod+Escape { spawn "~/.cargo/bin/okshellctl" "menu" "close-all"; }
+
+    // Volume / media / brightness
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "~/.cargo/bin/okshellctl" "audio" "volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "~/.cargo/bin/okshellctl" "audio" "volume-down"; }
+    XF86AudioMute allow-when-locked=true { spawn "~/.cargo/bin/okshellctl" "audio" "mute"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "~/.cargo/bin/okshellctl" "brightness" "up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "~/.cargo/bin/okshellctl" "brightness" "down"; }
+
+    // Workspace navigation
+    // Hyprland's "mouse_down" is wheel up, so these match the hyprland directions
+    Mod+WheelScrollUp cooldown-ms=200 { focus-workspace-down; }
+    Mod+WheelScrollDown cooldown-ms=200 { focus-workspace-up; }
+    Mod+Down { focus-workspace-down; }
+    Mod+Up { focus-workspace-up; }
+    Mod+J { focus-workspace-down; }
+    Mod+K { focus-workspace-up; }
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up { focus-workspace-up; }
+    Page_Down { focus-workspace-down; }
+    Page_Up { focus-workspace-up; }
+
+    // Move window to next/prev workspace
+    Mod+Ctrl+WheelScrollUp cooldown-ms=200 { move-window-to-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=200 { move-window-to-workspace-down; }
+    Mod+Ctrl+Down { move-window-to-workspace-down; }
+    Mod+Ctrl+Up { move-window-to-workspace-up; }
+    Mod+Ctrl+J { move-window-to-workspace-down; }
+    Mod+Ctrl+K { move-window-to-workspace-up; }
+    Mod+Ctrl+Page_Down { move-window-to-workspace-down; }
+    Mod+Ctrl+Page_Up { move-window-to-workspace-up; }
+
+    // Move window
+    Mod+Alt+Left { move-column-left-or-to-monitor-left; }
+    Mod+Alt+Right { move-column-right-or-to-monitor-right; }
+    Mod+Alt+Up { move-window-up; }
+    Mod+Alt+Down { move-window-down; }
+    Mod+Alt+H { move-column-left-or-to-monitor-left; }
+    Mod+Alt+L { move-column-right-or-to-monitor-right; }
+    Mod+Alt+K { move-window-up; }
+    Mod+Alt+J { move-window-down; }
+
+    // Move focus
+    Mod+Shift+Left { focus-column-or-monitor-left; }
+    Mod+Shift+Right { focus-column-or-monitor-right; }
+    Mod+Shift+Up { focus-window-up; }
+    Mod+Shift+Down { focus-window-down; }
+    Mod+Shift+H { focus-column-or-monitor-left; }
+    Mod+Shift+L { focus-column-or-monitor-right; }
+    Mod+Shift+K { focus-window-up; }
+    Mod+Shift+J { focus-window-down; }
+    Mod+Shift+WheelScrollUp cooldown-ms=200 { focus-column-left; }
+    Mod+Shift+WheelScrollDown cooldown-ms=200 { focus-column-right; }
+
+    // Layout (niri only, except V which stands in for togglesplit)
+    Mod+V { consume-or-expel-window-left; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+}

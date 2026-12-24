@@ -11,6 +11,8 @@ ln -sf $HOME/workspace/dotfiles/hypr $HOME/.config/
 touch $HOME/.config/hypr/conf/font.conf
 touch $HOME/.config/hypr/conf/theme.conf
 
+ln -sfn $HOME/workspace/dotfiles/niri $HOME/.config/niri
+
 ln -sf $HOME/workspace/dotfiles/kitty $HOME/.config/
 
 ln -sf $HOME/workspace/dotfiles/nvim $HOME/.config/
