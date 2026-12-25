@@ -74,6 +74,11 @@ output_path = '~/workspace/dotfiles/hypr/conf/font.lua'
 input_path = '~/.config/matugen/templates/umbriel/theme.toml'
 output_path = '~/workspace/dotfiles/umbriel/theme.toml'
 
+[templates.sway]
+input_path = '~/.config/matugen/templates/sway/theme'
+output_path = '~/workspace/dotfiles/sway/theme'
+post_hook = 'swaymsg reload || true'
+
 [templates.darktable]
 input_path = '~/.config/matugen/templates/darktable/user.css'
 output_path = '~/.config/darktable/user.css'

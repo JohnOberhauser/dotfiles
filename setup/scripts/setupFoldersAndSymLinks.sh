@@ -15,6 +15,8 @@ ln -sfn $HOME/workspace/dotfiles/niri $HOME/.config/niri
 
 ln -sfn $HOME/workspace/dotfiles/umbriel $HOME/.config/umbriel
 
+ln -sfn $HOME/workspace/dotfiles/sway $HOME/.config/sway
+
 ln -sf $HOME/workspace/dotfiles/kitty $HOME/.config/
 
 ln -sf $HOME/workspace/dotfiles/nvim $HOME/.config/

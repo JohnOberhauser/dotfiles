@@ -1,0 +1,112 @@
+# Same binds as hypr/conf/keybinds.lua
+# Binds repeat unless they have --no-repeat
+
+set $mod Mod4
+set $okshellctl $HOME/.cargo/bin/okshellctl
+set $workspace $scripts/workspace.sh
+
+# ---- General ----
+
+bindsym --no-repeat $mod+q kill
+bindsym --no-repeat $mod+m exit
+bindsym --no-repeat $mod+f floating toggle
+bindsym --no-repeat $mod+F11 fullscreen toggle
+
+# ---- Apps ----
+
+bindsym --no-repeat $mod+Return exec $appenv kitty --session fastfetch.session
+bindsym --no-repeat $mod+Mod1+Return exec $appenv kitty --session dashboard.session
+bindsym --no-repeat $mod+Mod1+y exec $appenv yazi-kitty.sh
+bindsym --no-repeat $mod+Mod1+b exec $appenv kitty -e btop
+bindsym --no-repeat $mod+Mod1+f exec $appenv $HOME/.local/share/firefox-nightly/firefox
+bindsym --no-repeat $mod+Mod1+g exec $appenv $HOME/.local/share/firefox-nightly/firefox --profile "$HOME/.config/mozilla/firefox/work-profile"
+bindsym --no-repeat $mod+Mod1+i exec $appenv VK_DRIVER_FILES=/dev/null zeditor
+bindsym --no-repeat $mod+Mod1+a exec $appenv $HOME/.local/share/JetBrains/Toolbox/apps/android-studio/bin/studio.sh
+
+# ---- OkShell ----
+
+bindsym --no-repeat Print exec $okshellctl menu screenshot
+bindsym --no-repeat $mod+space exec $okshellctl menu app-launcher
+bindsym --no-repeat $mod+Print exec $okshellctl menu wallpaper
+# Plain Escape in hyprland, but sway binds always consume the key
+bindsym --no-repeat $mod+Escape exec $okshellctl menu close-all
+bindsym --no-repeat $mod+b exec $okshellctl bar toggle-all -x
+
+# ---- Volume / media / brightness ----
+
+bindsym --locked XF86AudioRaiseVolume exec $okshellctl audio volume-up
+bindsym --locked XF86AudioLowerVolume exec $okshellctl audio volume-down
+bindsym --locked --no-repeat XF86AudioMute exec $okshellctl audio mute
+bindsym --locked --no-repeat XF86AudioPlay exec playerctl play-pause
+bindsym --locked --no-repeat XF86AudioNext exec playerctl next
+bindsym --locked --no-repeat XF86AudioPrev exec playerctl previous
+bindsym --locked XF86MonBrightnessUp exec $okshellctl brightness up
+bindsym --locked XF86MonBrightnessDown exec $okshellctl brightness down
+
+# ---- Workspace navigation ----
+
+# button4 is wheel up, button5 is wheel down
+bindsym --whole-window $mod+button4 exec $workspace focus prev --throttle
+bindsym --whole-window $mod+button5 exec $workspace focus next --throttle
+bindsym $mod+Down exec $workspace focus next
+bindsym $mod+Up exec $workspace focus prev
+bindsym $mod+KP_Down exec $workspace focus next
+bindsym $mod+KP_Up exec $workspace focus prev
+bindsym $mod+Next exec $workspace focus next
+bindsym $mod+Prior exec $workspace focus prev
+bindsym $mod+j exec $workspace focus next
+bindsym $mod+k exec $workspace focus prev
+bindsym Next exec $workspace focus next
+bindsym Prior exec $workspace focus prev
+
+# Closest thing to the special workspace. It shows one window at a time.
+bindsym --no-repeat $mod+s scratchpad show
+# Not in hyprland, needed to put windows in the scratchpad
+bindsym --no-repeat $mod+Shift+s move scratchpad
+
+# ---- Move window to next/prev workspace ----
+
+bindsym --whole-window $mod+Ctrl+button4 exec $workspace move prev --throttle
+bindsym --whole-window $mod+Ctrl+button5 exec $workspace move next --throttle
+bindsym $mod+Ctrl+Down exec $workspace move next
+bindsym $mod+Ctrl+Up exec $workspace move prev
+bindsym $mod+Ctrl+KP_Down exec $workspace move next
+bindsym $mod+Ctrl+KP_Up exec $workspace move prev
+bindsym $mod+Ctrl+Next exec $workspace move next
+bindsym $mod+Ctrl+Prior exec $workspace move prev
+bindsym $mod+Ctrl+j exec $workspace move next
+bindsym $mod+Ctrl+k exec $workspace move prev
+
+# ---- Move window ----
+
+bindsym $mod+Mod1+Left move left
+bindsym $mod+Mod1+KP_Left move left
+bindsym $mod+Mod1+h move left
+bindsym $mod+Mod1+Right move right
+bindsym $mod+Mod1+KP_Right move right
+bindsym $mod+Mod1+l move right
+bindsym $mod+Mod1+Up move up
+bindsym $mod+Mod1+KP_Up move up
+bindsym $mod+Mod1+k move up
+bindsym $mod+Mod1+Down move down
+bindsym $mod+Mod1+KP_Down move down
+bindsym $mod+Mod1+j move down
+
+# ---- Move focus ----
+
+bindsym $mod+Shift+Left focus left
+bindsym $mod+Shift+KP_Left focus left
+bindsym $mod+Shift+h focus left
+bindsym $mod+Shift+Right focus right
+bindsym $mod+Shift+KP_Right focus right
+bindsym $mod+Shift+l focus right
+bindsym $mod+Shift+Up focus up
+bindsym $mod+Shift+KP_Up focus up
+bindsym $mod+Shift+k focus up
+bindsym $mod+Shift+Down focus down
+bindsym $mod+Shift+KP_Down focus down
+bindsym $mod+Shift+j focus down
+
+# ---- Layout ----
+
+bindsym --no-repeat $mod+v exec $scripts/togglesplit.sh

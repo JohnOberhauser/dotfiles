@@ -134,9 +134,9 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "~/.cargo/bin/okshellctl" "brightness" "down"; }
 
     // Workspace navigation
-    // Hyprland's "mouse_down" is wheel up, so these match the hyprland directions
-    Mod+WheelScrollUp cooldown-ms=200 { focus-workspace-down; }
-    Mod+WheelScrollDown cooldown-ms=200 { focus-workspace-up; }
+    // Wheel down is next, wheel up is previous, same as hyprland
+    Mod+WheelScrollUp cooldown-ms=200 { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=200 { focus-workspace-down; }
     Mod+Down { focus-workspace-down; }
     Mod+Up { focus-workspace-up; }
     Mod+J { focus-workspace-down; }
