@@ -33,4 +33,8 @@ hl.config({
             },
         },
     },
+
+    misc = {
+        background_color = "rgb({{ colors.surface.dark.hex_stripped }})",
+    }
 })
