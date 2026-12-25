@@ -70,6 +70,10 @@ output_path = '~/workspace/dotfiles/hypr/conf/theme.lua'
 input_path = '~/.config/matugen/templates/hyprland/font.lua'
 output_path = '~/workspace/dotfiles/hypr/conf/font.lua'
 
+[templates.umbriel]
+input_path = '~/.config/matugen/templates/umbriel/theme.toml'
+output_path = '~/workspace/dotfiles/umbriel/theme.toml'
+
 [templates.darktable]
 input_path = '~/.config/matugen/templates/darktable/user.css'
 output_path = '~/.config/darktable/user.css'

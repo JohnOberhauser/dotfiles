@@ -1,0 +1,118 @@
+# Same binds as hypr/conf/keybinds.lua
+# Mod+left drag moves and Mod+right drag resizes by default
+# Keyboard binds repeat unless repeat = false
+
+[keybinds]
+
+# ---- General ----
+
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+M" = { action = "session-quit skip-confirmation", repeat = false }
+"Mod+F" = { action = "window-toggle-floating", repeat = false }
+"Mod+F11" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+
+# ---- Apps ----
+
+"Mod+Return" = { action = "spawn kitty --session fastfetch.session", repeat = false }
+"Mod+Alt+Return" = { action = "spawn kitty --session dashboard.session", repeat = false }
+"Mod+Alt+Y" = { action = "spawn yazi-kitty.sh", repeat = false }
+"Mod+Alt+B" = { action = "spawn kitty -e btop", repeat = false }
+"Mod+Alt+F" = { action = "spawn $HOME/.local/share/firefox-nightly/firefox", repeat = false }
+"Mod+Alt+G" = { action = 'spawn $HOME/.local/share/firefox-nightly/firefox --profile "$HOME/.config/mozilla/firefox/work-profile"', repeat = false }
+"Mod+Alt+I" = { action = "spawn env VK_DRIVER_FILES=/dev/null zeditor", repeat = false }
+"Mod+Alt+A" = { action = "spawn $HOME/.local/share/JetBrains/Toolbox/apps/android-studio/bin/studio.sh", repeat = false }
+
+# ---- OkShell ----
+
+"Print" = { action = "spawn $HOME/.cargo/bin/okshellctl menu screenshot", repeat = false }
+"Mod+Space" = { action = "spawn $HOME/.cargo/bin/okshellctl menu app-launcher", repeat = false }
+"Mod+Print" = { action = "spawn $HOME/.cargo/bin/okshellctl menu wallpaper", repeat = false }
+# Plain Escape in hyprland, but umbriel binds always consume the key
+"Mod+Escape" = { action = "spawn $HOME/.cargo/bin/okshellctl menu close-all", repeat = false }
+"Mod+B" = { action = "spawn $HOME/.cargo/bin/okshellctl bar toggle-all -x", repeat = false }
+
+# ---- Volume / media / brightness ----
+
+"XF86AudioRaiseVolume" = { action = "spawn $HOME/.cargo/bin/okshellctl audio volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn $HOME/.cargo/bin/okshellctl audio volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn $HOME/.cargo/bin/okshellctl audio mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn $HOME/.cargo/bin/okshellctl brightness up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn $HOME/.cargo/bin/okshellctl brightness down", allow_when_locked = true }
+
+# ---- Workspace navigation ----
+
+# Hyprland's "mouse_down" is wheel up, so these match the hyprland directions
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 200 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 200 }
+"Mod+Down" = "workspace-next"
+"Mod+Up" = "workspace-previous"
+"Mod+KP_Down" = "workspace-next"
+"Mod+KP_Up" = "workspace-previous"
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+J" = "workspace-next"
+"Mod+K" = "workspace-previous"
+"Page_Down" = "workspace-next"
+"Page_Up" = "workspace-previous"
+"Mod+S" = { action = "scratchpad-toggle special", repeat = false }
+# Not in hyprland, handy for getting windows in and out of the scratchpad
+"Mod+Shift+S" = { action = "window-toggle-scratchpad special", repeat = false }
+
+# ---- Move window to next/prev workspace ----
+
+"Mod+Ctrl+WheelUp" = { action = "window-move-to-workspace-previous", cooldown_ms = 200 }
+"Mod+Ctrl+WheelDown" = { action = "window-move-to-workspace-next", cooldown_ms = 200 }
+"Mod+Ctrl+Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+KP_Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+KP_Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+J" = "window-move-to-workspace-next"
+"Mod+Ctrl+K" = "window-move-to-workspace-previous"
+
+# ---- Move window ----
+
+"Mod+Alt+Left" = "window-move-or-output-left"
+"Mod+Alt+KP_Left" = "window-move-or-output-left"
+"Mod+Alt+H" = "window-move-or-output-left"
+"Mod+Alt+Right" = "window-move-or-output-right"
+"Mod+Alt+KP_Right" = "window-move-or-output-right"
+"Mod+Alt+L" = "window-move-or-output-right"
+"Mod+Alt+Up" = "window-move-or-output-up"
+"Mod+Alt+KP_Up" = "window-move-or-output-up"
+"Mod+Alt+K" = "window-move-or-output-up"
+"Mod+Alt+Down" = "window-move-or-output-down"
+"Mod+Alt+KP_Down" = "window-move-or-output-down"
+"Mod+Alt+J" = "window-move-or-output-down"
+
+# ---- Move focus ----
+
+"Mod+Shift+Left" = "window-focus-or-output-left"
+"Mod+Shift+KP_Left" = "window-focus-or-output-left"
+"Mod+Shift+H" = "window-focus-or-output-left"
+"Mod+Shift+Right" = "window-focus-or-output-right"
+"Mod+Shift+KP_Right" = "window-focus-or-output-right"
+"Mod+Shift+L" = "window-focus-or-output-right"
+"Mod+Shift+Up" = "window-focus-or-output-up"
+"Mod+Shift+KP_Up" = "window-focus-or-output-up"
+"Mod+Shift+K" = "window-focus-or-output-up"
+"Mod+Shift+Down" = "window-focus-or-output-down"
+"Mod+Shift+KP_Down" = "window-focus-or-output-down"
+"Mod+Shift+J" = "window-focus-or-output-down"
+
+# ---- Layouts ----
+
+# Scrolling
+"Mod+Shift+WheelUp" = { action = "window-focus-left", cooldown_ms = 200 }
+"Mod+Shift+WheelDown" = { action = "window-focus-right", cooldown_ms = 200 }
+"Mod+Alt+WheelUp" = "layout-scroll-right"
+"Mod+Alt+WheelDown" = "layout-scroll-left"
+
+# Dwindle
+"Mod+V" = { action = "layout-toggle-split", repeat = false }

@@ -13,6 +13,8 @@ touch $HOME/.config/hypr/conf/theme.conf
 
 ln -sfn $HOME/workspace/dotfiles/niri $HOME/.config/niri
 
+ln -sfn $HOME/workspace/dotfiles/umbriel $HOME/.config/umbriel
+
 ln -sf $HOME/workspace/dotfiles/kitty $HOME/.config/
 
 ln -sf $HOME/workspace/dotfiles/nvim $HOME/.config/
