@@ -36,7 +36,10 @@
     fill: var(--fg-color) !important;
 }
 
-.urlbar-background {
+/* The open dropdown is painted in two halves: .urlbar-background sits behind the
+   input, .urlbarView-background sits behind the results */
+.urlbar-background,
+.urlbarView-background {
     background: var(--bg-color) !important;
     border-color: transparent !important;
 }
@@ -49,4 +52,10 @@
 
 .urlbar-icon {
     fill: var(--fg-color) !important;
+}
+
+/* Result URLs and type badges use the accent color unless selected */
+.urlbarView {
+    --link-color: var(--primary-color) !important;
+    --text-color-deemphasized: var(--urlbarview-text-color-secondary) !important;
 }

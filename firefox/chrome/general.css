@@ -30,9 +30,15 @@ Here you can change the opacity level and the main color of the browser. Also th
     --urlbar-box-background-color: var(--bg-color) !important;
     --urlbar-box-background-color-focus: var(--bg-color) !important;
     --urlbar-box-background-color-hover: var(--bg-color) !important;
+    --urlbarview-text-color-secondary: color-mix(
+        in srgb,
+        var(--fg-color) 70%,
+        transparent
+    ) !important;
     --toolbar-field-border-color: transparent !important;
-    --toolbar-field-focus-border-color: transparent !important;
-    --toolbar-field-border-color: transparent !important;
+    --toolbar-field-border-color-focus: transparent !important;
+    --toolbar-field-background-color-focus: var(--bg-color) !important;
+    --toolbar-field-text-color-focus: var(--fg-color) !important;
     --toolbox-background-color: var(--bg-color) !important;
     --toolbox-background-color-inactive: var(--bg-color) !important;
     --chrome-content-separator-color: color-mix(
