@@ -42,7 +42,6 @@ gtk4-layer-shell \
 gurk \
 gvfs \
 hyprland \
-hyprpicker \
 imagemagick \
 jq \
 kitty \
