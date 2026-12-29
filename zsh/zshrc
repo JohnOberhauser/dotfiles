@@ -46,8 +46,8 @@ alias windows='sudo mount /dev/sdb3 /mnt/windows'
 alias pf=/home/john/Documents/scripts/enablePortForwarding.sh
 
 # Claude
-alias claude-work='CLAUDE_CONFIG_DIR="$HOME/.claude-work" command claude'
-alias claude-personal='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" command claude'
+alias claude-work='CLAUDE_CONFIG_DIR="$HOME/.claude-work" claude-sandbox'
+alias claude-personal='CLAUDE_CONFIG_DIR="$HOME/.claude-personal" claude-sandbox'
 claude() {
   echo "Use claude-work or claude-personal" >&2
   return 1
